@@ -20,7 +20,7 @@ public class Main {
         Categoria matematica = new Categoria("matemática");
         Categoria historia = new Categoria("Historia");
 
-// Libros
+      // Libros
         Libro poo = new Libro(978897543, "POO para principiantes", "Juan", programacion, true);
         Libro alg = new Libro(978123456, "Algoritmos y estructuras de datos", "María", programacion, true);
         Libro novela = new Libro(978654321, "La Odisea", "Homero", literatura, true);
@@ -28,14 +28,14 @@ public class Main {
         Libro fisica = new Libro(978987111, "Introducción a la Física Cuántica", "Einstein", matematica, true);
         Libro revHistoria = new Libro(978222333, "Historia Universal", "Ibañez", historia, true);
 
-// Usuarios
+     // Usuarios
         Usuarios usuario1 = new Usuarios(1, "Donato");
         Usuarios usuario2 = new Usuarios(2, "Leia");
         Usuarios usuario3 = new Usuarios(3, "Johnny");
         Usuarios usuario4 = new Usuarios(4, "Mateo");
         Usuarios usuario5 = new Usuarios(5, "María");
 
-
+        //Se agregan libros
         biblioteca.agregarLibros(poo);
         biblioteca.agregarLibros(alg);
         biblioteca.agregarLibros(novela);
@@ -48,6 +48,8 @@ public class Main {
         }
 
         biblioteca.agregarLibros(revHistoria);
+
+        //Se agregan usuarios
 
         biblioteca.agregarUsuario(usuario1);
         biblioteca.agregarUsuario(usuario2);
@@ -67,20 +69,24 @@ public class Main {
             e.printStackTrace();
         }
 
+        //Prestamo de libros
         biblioteca.prestarLibro(usuario1, novela,
-                new Date(2025-1900, 6, 23),   // 23/07/25
-                new Date(2025-1900, 7, 18));  // 18/08/25
+                new Date(2025, 06, 23),
+                new Date(2025, 07, 18));
 
         biblioteca.prestarLibro(usuario2, poo,
-                new Date(2025-1900, 5, 20),   // 20/06/25
-                new Date(2025-1900, 6, 2));   // 02/07/25
+                new Date(2025, 05, 20),
+                new Date(2025, 06, 02));
 
         biblioteca.prestarLibro(usuario1, novela2,
-                new Date(2025-1900, 6, 9),    // 09/07/25
-                new Date(2025-1900, 7, 13));
+                new Date(2025, 06, 9),
+                new Date(2025, 07, 13));
+
+        //Historial
 
         biblioteca.mostrarHistorial(usuario1);
 
+        //Categoria
         biblioteca.obtenerLibrosCategoria(literatura);
 
 
